@@ -5,10 +5,19 @@
    tipo: convocatoria | provisionales | definitivas | tribunal | plazas | examen | plantilla | calificaciones | concurso | nombramiento | otro
    La tarea de aviso diario añade aquí las novedades nuevas (al principio de la lista) y actualiza «estado». */
 var NOTICIAS={
-actualizado:"2026-11-26",
-estado:{plazas:39,cupo:"36 de cupo general y 3 de discapacidad",fase:"Listas provisionales de admitidos y excluidos (ampliación de plazas)",examen:null,lugar:null},
+actualizado:"2026-12-19",
+estado:{plazas:39,cupo:"36 de cupo general y 3 de discapacidad",fase:"Listas definitivas de admitidos y excluidos (ampliación de plazas)",examen:null,lugar:null},
 leyes:{"BOE-A-2003-23101":{fecha:"2026-11-25",temas:[6],resumen:"Se ha modificado el artículo 61.2: el régimen de permisos y licencias del personal estatutario remite ahora al TREBEP (Real Decreto Legislativo 5/2015) y su normativa de desarrollo, además de a la LO 3/2007, en lugar de a la Ley 39/1999."}},
 lista:[
+ {id:"2026-12-18-definitivas",fecha:"2026-12-18",tipo:"definitivas",
+  titulo:"Listas definitivas de admitidos y excluidos (ampliación)",
+  resumen:"Resolución de 14 de diciembre de 2026: relaciones definitivas de admitidos y excluidos tras la ampliación a 39 plazas.",
+  plazos:[{que:"Recurso de alzada",desde:"2026-12-19",hasta:"2027-01-18"}],
+  accion:"Comprueba que apareces en la lista definitiva de admitidos. Si estás excluido y no estás de acuerdo, puedes presentar recurso de alzada dentro del plazo.",
+  enlaces:[{t:"Resolución",u:"https://www.comunidad.madrid/docs/2026-12/rrhh-2026-12-18-listdefamp_tec_esp_sistemas_ti_acuerdo.pdf?VersionId=1yU3I5pM2jqtUB_xwnn3IbBGulgqSNE6"},
+   {t:"Admitidos",u:"https://www.comunidad.madrid/docs/2026-12/rrhh-2026-12-18-listdefamp_tec_esp_sistemas_ti_adm.pdf?VersionId=tohTeUGuGcaU6Ny8CCxCFWytE16RJUI7"},
+   {t:"Excluidos",u:"https://www.comunidad.madrid/docs/2026-12/rrhh-2026-12-18-listdefamp_tec_esp_sistemas_ti_excl.pdf?VersionId=geS0ZmJHzcpsOpvPmuOxelzyiYmqJCBK"},
+   {t:"Recurso de alzada",u:"https://sede.comunidad.madrid/denuncias-reclamaciones-recursos/recurso-alzada-sanidad"}]},
  {id:"2026-11-25-ley-55-2003",fecha:"2026-11-25",tipo:"otro",
   titulo:"Cambio en la Ley 55/2003, del Estatuto Marco del personal estatutario",
   resumen:"El BOE ha actualizado el texto consolidado (25/11/2026). Se modifica el artículo 61 (Régimen de fiestas y permisos): su apartado 2 remite ahora al TREBEP (RDLeg 5/2015) y su normativa de desarrollo y a la LO 3/2007, en lugar de a la Ley 39/1999. No hay artículos nuevos ni suprimidos. Afecta al tema 6.",
