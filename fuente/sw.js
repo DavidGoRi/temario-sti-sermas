@@ -1,6 +1,6 @@
 /* Uso sin conexión (solo en la versión web de GitHub Pages).
    Las páginas y los datos se sirven desde la red cuando hay conexión y se guardan en caché;
-   sin conexión se usa la copia guardada. build.js sustituye VERSION en cada compilación.
+   sin conexión se usa la copia guardada. build.js le pone una versión nueva en cada compilación.
    Los audios solo se guardan cuando el usuario pulsa «Guardar sin conexión» (caché «temario-audio»),
    y se sirven también por trozos (peticiones Range), que es como los pide el reproductor. */
 const CACHE = "temario-sti-VERSION";
@@ -15,7 +15,7 @@ self.addEventListener("activate", e => {
 
 async function servirAudio(req) {
   const url = req.url.split("#")[0];
-  const guardado = await (await caches.open(AUDIO)).match(url, { ignoreSearch: true });
+  const guardado = await (await caches.open(AUDIO)).match(url);
   if (!guardado) return fetch(req);
   const rango = req.headers.get("range");
   if (!rango) return guardado;
