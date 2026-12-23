@@ -3,7 +3,7 @@
    sin conexión se usa la copia guardada. build.js le pone una versión nueva en cada compilación.
    Los audios solo se guardan cuando el usuario pulsa «Guardar sin conexión» (caché «temario-audio»),
    y se sirven también por trozos (peticiones Range), que es como los pide el reproductor. */
-const CACHE = "temario-sti-my05chon";
+const CACHE = "temario-sti-my06xvu6";
 const AUDIO = "temario-audio";
 const BASICOS = ["./", "index.html", "datos.js", "preguntas.js", "nemotecnias.js", "examenes.js", "noticias.js", "temas/indice.js", "leyes/indice.js", "icono.svg"];
 self.addEventListener("install", e => {

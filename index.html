@@ -604,7 +604,7 @@ svg.evo .t5{fill:var(--warn)}
 .hq.anul{opacity:.45}
 .hq.anul>span::after{content:" anulada";font-size:9px;color:var(--bad)}
 /* Audio */
-.abar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:58;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.35);padding:8px 10px}
+.abar{position:fixed;left:0;right:0;margin-inline:auto;width:fit-content;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:58;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.35);padding:8px 10px}
 .abar[hidden]{display:none}
 .abar .iconbtn{margin:0;font-size:15px}
 .abar .ap{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -612,6 +612,14 @@ svg.evo .t5{fill:var(--warn)}
 .abar select{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:5px 6px;max-width:220px}
 .abar .aaviso{flex-basis:100%;margin:2px 4px 0;font-size:12px;color:var(--warn);max-width:560px}
 .abar .aprog,.abar .atime,.abar .avz{display:none}
+.abar.grab .aprog{width:180px}
+.volc{display:inline-flex;align-items:center;gap:6px}
+.volc .iconbtn{margin:0}
+.volc svg{width:18px;height:18px;display:block}
+.volc input{width:92px;height:28px;margin:0;accent-color:var(--accent);cursor:pointer}
+.volc .volp{font-size:12px;color:var(--muted);min-width:5ch;white-space:nowrap}
+.volc.fijo input,.volc.fijo .volp{display:none}
+@media (max-width:560px){.abar{width:calc(100vw - 24px)}.volc input{width:78px}.volc .volp{display:none}}
 .abar.grab .av,.abar.grab .aaviso{display:none}
 .abar.grab .aprog{display:block;flex:1 1 180px;min-width:120px;accent-color:var(--accent);cursor:pointer}
 .abar.grab .atime{display:inline;font-size:12px;color:var(--muted);white-space:nowrap}
@@ -1238,7 +1246,7 @@ body.modo-lectura .main{padding-top:max(28px,env(safe-area-inset-top,0px))}
 .lectp .chips.col .chipb{justify-content:flex-start}
 .lectp-foco{margin-top:6px;font-size:14px}
 .ok-off{border-color:var(--ok);color:var(--ok)}
-.tjbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:58;width:min(620px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:sube .3s cubic-bezier(.2,.8,.2,1) both}
+.tjbar{position:fixed;left:0;right:0;margin-inline:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:58;width:min(620px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:sube .3s cubic-bezier(.2,.8,.2,1) both}
 .tjbar[hidden]{display:none}
 .tj-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .tj-top select{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:3px 6px}
@@ -1246,7 +1254,12 @@ body.modo-lectura .main{padding-top:max(28px,env(safe-area-inset-top,0px))}
 .tj-a{margin:0;padding:8px 10px;border-radius:10px;background:var(--accent-soft);font-size:15px;animation:sube .3s both}
 .tj-a[hidden]{display:none}
 .tj-ctl{display:flex;align-items:center;gap:6px}
+@media (min-width:901px){body:not(.modo-lectura) .abar,body:not(.modo-lectura) .tjbar{left:var(--side);max-width:calc(100vw - var(--side) - 24px)}}
+.tj-ctl .iconbtn{margin:0}
 .tj-ctl [data-t="x"]{margin-left:auto}
+@media (max-width:560px){.tj-ctl{flex-wrap:wrap}}
+/* Con el reproductor abierto, los avisos y el botón de Ko-fi se colocan por encima de él */
+body.conAudio .toast,body.conAudio #kofi-float,body.conAudio:not(.modo-lectura) #kofi-float{bottom:calc(var(--baraud,90px) + 10px)}
 .tj-ctl .ap{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:900px){.tjbar{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
 .sem-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:170px}
@@ -2788,9 +2801,9 @@ function audioBarra(){
   b.innerHTML=`<button class="iconbtn" data-a="prev" aria-label="Párrafo anterior">⏮</button><button class="iconbtn ap" data-a="play" aria-label="Pausar o continuar">⏸</button><button class="iconbtn" data-a="next" aria-label="Párrafo siguiente">⏭</button>
     <input type="range" class="aprog" min="0" max="1" step="1" value="0" aria-label="Posición en el tema"><span class="atime mono"></span><span class="avz"></span>
     <label class="as"><span class="muted">Velocidad</span><select data-a="vel">${[.8,.9,1,1.1,1.2,1.35,1.5].map(v=>`<option value="${v}">${String(v).replace(".",",")}×</option>`).join("")}</select></label>
-    <label class="as av"><span class="muted">Voz</span><select data-a="voz"></select></label><button class="iconbtn" data-a="x" aria-label="Cerrar el audio">✕</button>
+    <label class="as av"><span class="muted">Voz</span><select data-a="voz"></select></label>${volHTML()}<button class="iconbtn" data-a="x" aria-label="Cerrar el audio">✕</button>
     <p class="aaviso" hidden></p>`;
-  document.body.appendChild(b);
+  document.body.appendChild(b);if(baraObs)baraObs.observe(b);volAplicar();
   const llenar=()=>{const vs=vocesES(),sel=b.querySelector('[data-a="voz"]'),v=vozElegida();sel.innerHTML=vs.length?vs.map(x=>`<option ${v&&x.name===v.name?"selected":""}>${esc(x.name)}</option>`).join(""):"<option>Sin voces en español</option>";
     const av=b.querySelector(".aaviso");av.hidden=esNatural(v);av.innerHTML=vs.length?"Esta voz puede sonar algo robótica. Para una voz natural, abre la web en <b>Microsoft Edge</b> y elige una voz «Natural» (Elvira, Álvaro, Ximena…), o en iPhone y Mac descarga una voz «mejorada» en Ajustes › Accesibilidad › Contenido leído.":"Tu navegador no tiene voces en español instaladas."};
   llenar();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=llenar;
@@ -2806,6 +2819,25 @@ function audioBarra(){
     if(k==="next"){audioSalto(1)}if(k==="prev"){audioSalto(-1)}if(k==="x"){audioParar();b.hidden=true;document.body.classList.remove("conAudio")}});
   return b;
 }
+/* ---------- Volumen: el mismo para los temas, el repaso exprés, las tarjetas y la voz del navegador ---------- */
+/* En iPhone y iPad el sistema no deja cambiar el volumen desde una web: solo se ofrece silenciar */
+const VOL_FIJO=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+const volNivel=()=>typeof S.vol==="number"&&S.vol>=0&&S.vol<=1?S.vol:1;
+const volReal=()=>S.mudo?0:volNivel();
+function volIcono(){const v=volReal(),o=VOL_FIJO?(v?1:0):v;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${o===0?'<path d="M16 9.5l5 5M21 9.5l-5 5"/>':'<path d="M15.5 9a4.2 4.2 0 0 1 0 6"/>'+(o>.5?'<path d="M18 6.3a8 8 0 0 1 0 11.4"/>':"")}</svg>`}
+function volHTML(){return `<span class="volc${VOL_FIJO?" fijo":""}" role="group" aria-label="Volumen"><button type="button" class="iconbtn" data-mudo></button><input type="range" data-vol min="0" max="100" step="5" aria-label="Volumen"><span class="volp mono"></span></span>`}
+function volAplicar(){const v=volReal();[Grab.a,Tj.a].forEach(a=>{if(a){a.volume=volNivel();a.muted=v===0}});
+  document.querySelectorAll(".volc").forEach(x=>{const n=Math.round(v*100),b=x.querySelector("[data-mudo]"),r=x.querySelector("[data-vol]"),t=v===0?"Activar el sonido":"Silenciar";
+    b.innerHTML=volIcono();b.title=t;b.setAttribute("aria-label",t);if(+r.value!==n)r.value=n;r.setAttribute("aria-valuetext",n+" %");x.querySelector(".volp").textContent=n+" %"})}
+/* --baraud: distancia desde el borde inferior hasta lo alto del reproductor visible */
+function baraMide(){const b=["#abar","#tjbar"].map(x=>$(x)).find(x=>x&&!x.hidden);if(b)document.documentElement.style.setProperty("--baraud",Math.round(b.offsetHeight+(parseFloat(getComputedStyle(b).bottom)||0))+"px")}
+const baraObs="ResizeObserver" in window?new ResizeObserver(baraMide):null;
+addEventListener("resize",baraMide);
+function volVoz(){if(Audio.act&&window.speechSynthesis)audioReanudar()} /* la voz del navegador solo toma el volumen al empezar una frase */
+document.addEventListener("input",e=>{if(!e.target.matches("[data-vol]"))return;const n=+e.target.value/100;S.mudo=n===0;if(n>0)S.vol=n;volAplicar()});
+document.addEventListener("change",e=>{if(e.target.matches("[data-vol]")){save();volVoz()}});
+document.addEventListener("click",e=>{if(!e.target.closest("[data-mudo]"))return;S.mudo=!S.mudo;save();volAplicar();volVoz()});
 /* ---------- Audio grabado con voz neuronal (temas completos) ---------- */
 const Grab={a:null,n:0,bl:[],T:null,k:-1};
 /* Versión de los audios de los temas: súbela al cambiar las grabaciones, para que nadie mezcle un audio guardado con tiempos nuevos */
@@ -2844,7 +2876,7 @@ function audioDesde(i){
   const sig=()=>{if(!Audio.act)return;const x=Audio.cola[Audio.i];if(!x){audioParar();return}
     document.querySelectorAll(".leyendo").forEach(e=>e.classList.remove("leyendo"));x.el.classList.add("leyendo");
     const r=x.el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)x.el.scrollIntoView({block:"center",behavior:"smooth"});
-    const u=new SpeechSynthesisUtterance(x.t);const v=vozElegida();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=S.vel||1;
+    const u=new SpeechSynthesisUtterance(x.t);const v=vozElegida();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=S.vel||1;u.volume=volReal();
     u.onend=()=>{if(!Audio.act)return;Audio.i++;sig()};u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled"){Audio.i++;sig()}};
     speechSynthesis.speak(u)};
   sig();
@@ -3549,7 +3581,7 @@ function grabIniciar(root,bl,T,clave,desdeEl,o){
   const src=o.src||audTema(clave)[0],nuevo=Grab.src!==src;
   Grab.n=clave;Grab.bl=bl;Grab.T=T;Grab.k=-1;Grab.root=root;Grab.src=src;Grab.fin=o.fin||`el tema ${clave}`;Grab.sig=o.sig||null;
   if(nuevo)Grab.a.src=src;
-  Grab.a.playbackRate=S.vel||1;Grab.a.preservesPitch=true;
+  Grab.a.playbackRate=S.vel||1;Grab.a.preservesPitch=true;volAplicar();
   let t0=nuevo?(o.desdeInicio?0:((S.audPos||{})[clave]||0)):Grab.a.currentTime;
   if(T.d&&t0>T.d-5)t0=0;
   if(desdeEl){const k=bl.findIndex(x=>x.el===desdeEl||desdeEl.contains(x.el));if(k>=0)t0=T.s[k]}
@@ -3582,8 +3614,8 @@ function tarjetasAudio(cards){
   if(!cards.length){aviso("No hay tarjetas para escuchar.");return}
   audioParar();if(Grab.a)Grab.a.pause();
   Tj.lista=cards;Tj.i=0;
-  if(!Tj.a){const a=Tj.a=document.createElement("audio");a.preload="auto";a.className="noHL";document.body.appendChild(a);a.addEventListener("timeupdate",tjTick)}
-  let p=$("#tjbar");if(!p){p=document.createElement("div");p.id="tjbar";p.className="tjbar noHL";document.body.appendChild(p);
+  if(!Tj.a){const a=Tj.a=document.createElement("audio");a.preload="auto";a.className="noHL";document.body.appendChild(a);a.addEventListener("timeupdate",tjTick);volAplicar()}
+  let p=$("#tjbar");if(!p){p=document.createElement("div");p.id="tjbar";p.className="tjbar noHL";document.body.appendChild(p);if(baraObs)baraObs.observe(p);
     p.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t;
       if(k==="x"){tjParar();p.hidden=true;document.body.classList.remove("conAudio");return}
       if(k==="play"){Tj.fase==="pausa"?tjSeguir():tjPausa()}
@@ -3597,7 +3629,7 @@ function tjPintar(){const c=Tj.lista[Tj.i],p=$("#tjbar");if(!p||!c)return;
   p.innerHTML=`<div class="tj-top"><span class="mono">${Tj.i+1} / ${Tj.lista.length} · ${c.et?esc(c.et):"Tema "+c.n}</span><label class="as"><span class="muted">Pausa para pensar</span><select data-t="seg">${[3,5,8,12].map(s=>`<option value="${s}" ${(S.tjSeg||5)===s?"selected":""}>${s} s</option>`).join("")}</select></label></div>
     <p class="tj-q">${md(c.f)}</p><p class="tj-a" ${Tj.fase==="a"||Tj.fase==="fin"?"":"hidden"}>${md(c.a)}</p>
     <div class="tj-ctl"><button class="iconbtn" data-t="prev" aria-label="Tarjeta anterior">⏮</button><button class="iconbtn ap" data-t="play" aria-label="Pausar o continuar">${Tj.fase==="pausa"?"▶":"⏸"}</button><button class="iconbtn" data-t="next" aria-label="Tarjeta siguiente">⏭</button>
-    <button class="btn sm" data-t="ver" ${Tj.fase==="espera"?"":"hidden"}>Ver la respuesta ya</button><button class="iconbtn" data-t="x" aria-label="Cerrar">✕</button></div>`}
+    <button class="btn sm" data-t="ver" ${Tj.fase==="espera"?"":"hidden"}>Ver la respuesta ya</button>${volHTML()}<button class="iconbtn" data-t="x" aria-label="Cerrar">✕</button></div>`;volAplicar()}
 function tjIr(i){clearTimeout(Tj.pausa);if(i<0)i=0;if(i>=Tj.lista.length){tjParar();Tj.fase="fin";aviso("Has terminado las tarjetas.");tjPintar();return}
   Tj.i=i;const c=Tj.lista[i];Tj.fase="q";tjPintar();
   const pista=tjPista(c);pista.datos().then(T=>{if(Tj.lista[Tj.i]!==c)return;Tj.T=T;
@@ -3614,7 +3646,7 @@ function tjRespuesta(){const c=Tj.lista[Tj.i],T=Tj.T;Tj.fase="a";tjPintar();
 function tjPausa(){clearTimeout(Tj.pausa);if(Tj.a)Tj.a.pause();if(window.speechSynthesis)speechSynthesis.cancel();Tj.prev=Tj.fase;Tj.fase="pausa";tjPintar()}
 function tjSeguir(){const f=Tj.prev;Tj.fase=f||"q";if(f==="espera"||f==="a"||f==="fin")tjRespuesta();else tjIr(Tj.i)}
 function tjParar(){clearTimeout(Tj.pausa);if(Tj.a)Tj.a.pause();if(window.speechSynthesis)speechSynthesis.cancel()}
-function tjVoz(t,fin){if(!window.speechSynthesis){fin();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(textoHablado(t));const v=vozElegida();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=S.vel||1;u.onend=fin;speechSynthesis.speak(u)}
+function tjVoz(t,fin){if(!window.speechSynthesis){fin();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(textoHablado(t));const v=vozElegida();if(v){u.voice=v;u.lang=v.lang}else u.lang="es-ES";u.rate=S.vel||1;u.volume=volReal();u.onend=fin;speechSynthesis.speak(u)}
 
 /* ---------- Audios sin conexión (solo en la versión de GitHub, con el service worker) ---------- */
 const AUD_CACHE="temario-audio";
