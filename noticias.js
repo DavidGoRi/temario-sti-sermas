@@ -5,10 +5,17 @@
    tipo: convocatoria | provisionales | definitivas | tribunal | plazas | examen | plantilla | calificaciones | concurso | nombramiento | otro
    La tarea de aviso diario añade aquí las novedades nuevas (al principio de la lista) y actualiza «estado». */
 var NOTICIAS={
-actualizado:"2026-12-19",
-estado:{plazas:39,cupo:"36 de cupo general y 3 de discapacidad",fase:"Listas definitivas de admitidos y excluidos (ampliación de plazas)",examen:null,lugar:null},
+actualizado:"2026-12-23",
+estado:{plazas:39,cupo:"36 de cupo general y 3 de discapacidad",fase:"Examen convocado para el 14 de febrero de 2027",examen:"2027-02-14",lugar:null},
 leyes:{"BOE-A-2003-23101":{fecha:"2026-11-25",temas:[6],resumen:"Se ha modificado el artículo 61.2: el régimen de permisos y licencias del personal estatutario remite ahora al TREBEP (Real Decreto Legislativo 5/2015) y su normativa de desarrollo, además de a la LO 3/2007, en lugar de a la Ley 39/1999."}},
 lista:[
+ {id:"2026-12-22-examen",fecha:"2026-12-22",tipo:"examen",
+  titulo:"Fecha del examen: 14 de febrero de 2027",
+  resumen:"Resolución de 21 de diciembre de 2026: el ejercicio se celebra el 14 de febrero de 2027. La distribución de los aspirantes por centro y aula se publicará a partir del 29 de enero de 2027.",
+  plazos:[{que:"Recurso de alzada",desde:"2026-12-23",hasta:"2027-01-22"}],
+  accion:"Reserva la fecha y, a partir del 29 de enero de 2027, consulta en la sede electrónica tu centro y aula.",
+  enlaces:[{t:"Resolución",u:"https://sede.comunidad.madrid/sites/default/files/ADEL/ckeditor/ofertas%20de%20empleo/E6231/rrhh-2026-12-22-examen_te_s_y_ti_resolucion.pdf"},
+   {t:"Sede electrónica",u:"https://sede.comunidad.madrid/oferta-empleo/tecnico-especialista-sti-2025"}]},
  {id:"2026-12-18-definitivas",fecha:"2026-12-18",tipo:"definitivas",
   titulo:"Listas definitivas de admitidos y excluidos (ampliación)",
   resumen:"Resolución de 14 de diciembre de 2026: relaciones definitivas de admitidos y excluidos tras la ampliación a 39 plazas.",
